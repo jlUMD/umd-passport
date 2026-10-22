@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UMD Passport</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,15 +18,14 @@
     <section id="links">
       <h2>Where to go</h2>
       <ul>
-        <li><a href="#">Club Sign-Up Sheet</a></li>
-        <li><a href="#">Study Spot Map</a></li>
-        <li><a href="#">Instructions / About</a></li>
+        <li><a href="resources.html">UMD Resources</a></li>
       </ul>
     </section>
 
     <section id="badges">
       <h2>Available Badges</h2>
-      <button class="badge-btn" data-badge="Testudo's Nose">Touch Testudo's Nose</button>
+      <p id="demo-note"></p>
+      <div id="badge-list"></div>
     </section>
 
     <section id="passport">
@@ -42,13 +42,14 @@
 
   <div id="badge-popup" class="popup hidden">
     <div class="popup-card">
-      <img src="testudo_nose_badge.webp" alt="" width="140">
+      <img id="popup-img" src="" alt="" width="140">
       <h3>Badge Earned!</h3>
       <p id="popup-name"></p>
       <button id="popup-close">Add to Passport</button>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

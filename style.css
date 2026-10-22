@@ -261,3 +261,49 @@ section h2 {
   from { transform: rotateY(180deg) scale(0.5); }
   to   { transform: rotateY(0deg)   scale(1); }
 }
+
+/* ---------- Badge cards ---------- */
+.badge-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.badge-card > img { width: 64px; height: 64px; flex-shrink: 0; }
+.badge-card h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.badge-card p { margin: 0 0 8px; color: #555; font-size: 0.9rem; }
+.badge-card input[type="text"] {
+  padding: 8px; border: 1px solid #ccc; border-radius: 6px; margin-right: 6px;
+}
+.badge-card .preview {
+  display: none; max-width: 120px; border-radius: 6px; margin-top: 8px;
+}
+.badge-card.earned { opacity: 0.55; }
+.badge-status { font-size: 0.85rem; color: #b8122a; min-height: 1.2em; margin-top: 6px; }
+.badge-btn:disabled { background: #999; cursor: default; transform: none; }
+#demo-note { font-size: 0.85rem; color: #6b5a3a; background: #fff8d6; padding: 6px 10px; border-radius: 6px; }
+
+/* ---------- Resources page ---------- */
+.back-link {
+  color: #e21833;
+  font-weight: 600;
+  text-decoration: none;
+}
+.back-link:hover { text-decoration: underline; }
+
+#resource-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#resource-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+}
+#resource-list li:last-child { border-bottom: none; }
+#resource-list strong { display: block; font-size: 1.1rem; }
+#resource-list p { margin: 4px 0 6px; color: #555; }
+#resource-list a { color: #e21833; font-weight: 600; word-break: break-all; }
