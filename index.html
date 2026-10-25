@@ -49,7 +49,20 @@
     </div>
   </div>
 
+    <button id="hotspots-toggle" class="drawer-toggle" aria-expanded="false" aria-controls="hotspots-drawer">Hot Spots</button>
+
+  <aside id="hotspots-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Hot Spots</h2>
+      <button id="drawer-close" class="drawer-close" aria-label="Close">&times;</button>
+    </div>
+    <p class="drawer-sub">Things to do around campus</p>
+    <div id="tab-bar" class="tab-bar"></div>
+    <ul id="hotspot-list"></ul>
+  </aside>
+
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="script.js"></script>
+  <script src="hotspots.js"></script>
 </body>
 </html>

@@ -307,3 +307,61 @@ section h2 {
 #resource-list strong { display: block; font-size: 1.1rem; }
 #resource-list p { margin: 4px 0 6px; color: #555; }
 #resource-list a { color: #e21833; font-weight: 600; word-break: break-all; }
+
+/* ---------- Side drawer ---------- */
+.drawer-toggle {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;       /* turns the text sideways */
+  background: #e21833;
+  color: white;
+  border: none;
+  border-radius: 10px 0 0 10px;
+  padding: 18px 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+.drawer-toggle:hover { background: #b8122a; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(420px, 100%);
+  background: white;
+  z-index: 60;
+  padding: 16px 20px 24px;
+  overflow-y: auto;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.25);
+  transform: translateX(100%);     /* parked off-screen to the right */
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+.drawer.open {
+  transform: translateX(0);        /* slides into view */
+  visibility: visible;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #ffd200;
+}
+.drawer-header h2 { margin: 0; font-size: 1.3rem; }
+.drawer-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #1c1c1e;
+}
+.drawer-sub { margin: 8px 0 12px; color: #555; }
