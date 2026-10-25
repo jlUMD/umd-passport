@@ -1,4 +1,4 @@
-const TRACKER_URL = 'https://jlumd.github.io/umd-passport/';
+const TRACKER_URL = 'https://script.google.com/macros/s/AKfycbyI2AaghrAbJzatxITcx0ASRwzWAKIXNdMsOZy3i8e06g4_JdVCEu1DQEQF4GoE_eelnQ/exec';
 
 // anonymous random ID saved in this browser, so repeat visits count as one visitor
 function getVisitorId() {
