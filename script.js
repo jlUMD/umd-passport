@@ -224,6 +224,7 @@ popupClose.addEventListener('click', () => {
 
   const card = document.getElementById('card-' + pendingBadge.id);
   card.classList.add('earned');
+  track('badge_earned', pendingBadge.name);
   card.querySelectorAll('button, input').forEach(el => el.disabled = true);
 
   popup.classList.add('hidden');

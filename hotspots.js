@@ -114,6 +114,7 @@ function renderTabs() {
       activeCategory = category;
       renderTabs();
       renderList();
+      track('tab_click', category);
     });
     tabBar.appendChild(tab);
   });
@@ -142,6 +143,7 @@ function renderList() {
     link.textContent = 'Visit website';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
+    link.addEventListener('click', () => track('hotspot_click', spot.name));
 
     item.append(name, summary, price, link);
     hotspotList.appendChild(item);
@@ -157,6 +159,7 @@ const toggle = document.getElementById('hotspots-toggle');
 const closeBtn = document.getElementById('drawer-close');
 
 function setDrawer(open) {
+  if (open) track('drawer_open');
   drawer.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', open);
   drawer.setAttribute('aria-hidden', !open);
