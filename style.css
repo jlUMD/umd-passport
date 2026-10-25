@@ -365,3 +365,20 @@ section h2 {
   color: #1c1c1e;
 }
 .drawer-sub { margin: 8px 0 12px; color: #555; }
+
+/* ---------- Hot spot tabs and list (inside the drawer) ---------- */
+.tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.tab {
+  background: #f0f0f2; color: #1c1c1e; border: none; border-radius: 20px;
+  padding: 8px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+}
+.tab:hover { background: #e2e2e6; }
+.tab.active { background: #e21833; color: white; }
+
+#hotspot-list { list-style: none; padding: 0; margin: 0; }
+#hotspot-list li { padding: 14px 0; border-bottom: 1px solid #eee; }
+#hotspot-list li:last-child { border-bottom: none; }
+#hotspot-list strong { display: block; font-size: 1.1rem; }
+#hotspot-list .summary { margin: 4px 0; color: #555; }
+#hotspot-list .price { margin: 0 0 6px; font-weight: 600; color: #6b5a3a; }
+#hotspot-list a { color: #e21833; font-weight: 600; }
