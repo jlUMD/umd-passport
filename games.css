@@ -1,0 +1,99 @@
+/* ---------- game / spinner window ---------- */
+.game-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;               /* above the page, below the badge pop-up (100) */
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.game-overlay.show { display: flex; }
+
+.game-box {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px 16px 20px;
+  width: 100%;
+  max-width: 360px;
+  max-height: 100%;
+  overflow-y: auto;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.game-box h3 { margin: 0 0 6px; color: #b8122a; }
+.game-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #555;
+}
+.game-info { margin: 0 0 10px; font-size: 0.9rem; color: #555; }
+.game-canvas {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 320 / 480;
+  max-height: 62vh;
+  border-radius: 10px;
+  touch-action: none;        /* stops the page scrolling while you tap */
+  cursor: pointer;
+  display: block;
+  margin: 0 auto;
+}
+
+/* spinner */
+.wheel-stage {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  margin: 8px auto 12px;
+}
+.wheel {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #ffd200, 0 4px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 4s cubic-bezier(0.12, 0.6, 0.1, 1);
+  will-change: transform;
+}
+.wheel-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 22px solid #1c1c1e;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+}
+.game-result { min-height: 1.4em; margin: 0 0 10px; font-weight: 600; }
+
+.logo-note { margin: 10px 0 0; font-size: 0.9rem; color: #555; }
+.logo-note a { color: #e21833; font-weight: 600; }
+
+/* ---------- hot spot badge forms ---------- */
+.badge-form { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.badge-form.step2 { margin-top: 6px; padding-top: 8px; border-top: 1px dashed #ddd; width: 100%; }
+.badge-form[hidden] { display: none; }
+.form-row { display: flex; flex-direction: column; gap: 3px; font-size: 0.85rem; font-weight: 600; color: #333; text-align: left; }
+.form-row input[type="text"], .form-row select, .score-input {
+  padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; font-weight: 400; max-width: 100%; background: #fff;
+}
+.form-row input[type="file"] { font-size: 0.85rem; font-weight: 400; max-width: 100%; }
+.score-box { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.score-input { width: 118px; }
+.form-note { margin: 0; font-size: 0.85rem; color: #555; text-align: left; }
+.thumbs { display: flex; gap: 6px; flex-wrap: wrap; }
+.thumbs:empty { display: none; }
+.thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+

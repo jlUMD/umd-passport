@@ -6,16 +6,68 @@ const FINALS_START = new Date('2026-12-14');   // PLACEHOLDER: check UMD's acade
 const MCKELDIN = { lat: 38.9860, lng: -76.9451, radiusMeters: 150 };  // verify on Google Maps
 
 // ================= THE BADGE LIST =================
+// Section names for the Owned / Unowned badge lists. Rename these whenever you are ready.
+// Each badge below has a `section` number that points into this list (0 = first name).
+const SECTIONS = ['Fun', 'Sports', 'Game for Badge', 'Landmarks', 'Study Spots', 'Misc'];
+
 const BADGES = [
-  { id: 'mckeldin', name: 'McKeldin Scholar', image: 'badge-mckeldin.png', type: 'location-timer',
+  { id: 'mckeldin', section: 2, name: 'McKeldin Scholar', image: 'badge-mckeldin.png', type: 'location-timer',
     description: 'Study at McKeldin Library for an hour.' },
-  { id: 'testudo-nose', name: "Testudo's Nose", image: 'badge-nose.png', type: 'photo',
+  { id: 'testudo-nose', section: 1, name: "Testudo's Nose", image: 'badge-nose.png', type: 'photo',
     description: "Upload a photo of you touching Testudo's nose." },
-  { id: 'club', name: 'Club Joiner', image: 'badge-club.png', type: 'code',
+  { id: 'club', section: 3, name: 'Club Joiner', image: 'badge-club.png', type: 'code',
     description: "Enter a participating club's code to join." },
-  { id: 'offering', name: 'Pre-Finals Offering', image: 'badge-offering.png', type: 'photo-window',
+  { id: 'offering', section: 1, name: 'Pre-Finals Offering', image: 'badge-offering.png', type: 'photo-window',
     description: 'Upload a photo of an offering left at Testudo the week before finals.' },
+  { id: 'flappy', section: 0, name: 'Flappy Turtle', image: 'badge-turtle.png', type: 'game-flappy',
+    description: 'Fly the turtle through the pipes. Score 15 to earn this badge.' },
+  { id: 'spin', section: 0, name: 'Lucky Spinner', image: 'badge-spin.png', type: 'spinner',
+    description: 'Spin the wheel for a 10% chance at this badge.' },
+  { id: 'logo', section: 3, name: 'Logo Submitter', image: 'badge-logo.png', type: 'logo-upload',
+    description: 'Submit a screenshot of your logo.' },
+  // ---- hot spot badges (section 0 = Fun) ----
+  { id: 'terpzone', section: 0, name: 'TerpZone Regular', image: 'badge-terpzone.png', type: 'form',
+    description: 'Do an activity at TerpZone (bowling, pool, games) and show your receipt.',
+    form: { photos: ['Photo of you doing an activity', 'Photo of your receipt'] } },
+  { id: 'esports', section: 0, name: 'Esports Player', image: 'badge-esports.png', type: 'form',
+    description: 'Play at the Terps Esports Center and log how it went.',
+    form: { photos: ['Photo of your receipt'],
+            text: { label: 'Game you played', placeholder: 'e.g. Rocket League' },
+            select: { label: 'Did you win or lose?', options: ['Won', 'Lost'] } } },
+  { id: 'dairy', section: 0, name: 'Maryland Dairy Fan', image: 'badge-dairy.png', type: 'form',
+    description: 'Get a scoop at Maryland Dairy and show your receipt.',
+    form: { photos: ['Photo of your receipt'],
+            note: 'Tip: you get one free scoop on the UMD app or UMDLife app from attending orientation.' } },
+  // PLACEHOLDER games and scores below: change these every season
+  { id: 'football', section: 0, name: 'Football Fan', image: 'badge-football.png', type: 'attendance',
+    description: 'Attend a home football game, enter the final score, then add your photos.',
+    games: [ { label: 'vs. College One', us: 28, them: 14 },
+             { label: 'vs. College Two', us: 21, them: 17 },
+             { label: 'vs. College Three', us: 35, them: 10 } ] },
+  { id: 'basketball', section: 0, name: 'Basketball Fan', image: 'badge-basketball.png', type: 'attendance',
+    description: 'Attend a home basketball game, enter the final score, then add your photos.',
+    games: [ { label: 'vs. College One', us: 78, them: 70 },
+             { label: 'vs. College Two', us: 82, them: 75 },
+             { label: 'vs. College Three', us: 69, them: 66 } ] },
+  { id: 'sports-other', section: 0, name: 'Home Game Fan', image: 'badge-sports.png', type: 'attendance',
+    description: 'Attend a home soccer, volleyball or field hockey game, enter the final score, then add your photos.',
+    games: [ { label: 'Soccer vs. College One', us: 2, them: 1 },
+             { label: 'Volleyball vs. College Two', us: 3, them: 1 },
+             { label: 'Field Hockey vs. College Three', us: 3, them: 2 } ] },
+  { id: 'snake', name: 'Turtle Snake', image: 'badge-snake.png', type: 'game-snake',
+    description: 'Guide the turtle to the cabbages. Eat 10 to earn this badge.' },
 ];
+
+// Which section each badge lives in. To move a badge, change its section name here.
+const SECTION_OF = {
+  terpzone: 'Fun', esports: 'Fun', dairy: 'Fun',
+  football: 'Sports', basketball: 'Sports', 'sports-other': 'Sports',
+  flappy: 'Game for Badge', spin: 'Game for Badge', snake: 'Game for Badge',
+  'testudo-nose': 'Landmarks', offering: 'Landmarks',
+  mckeldin: 'Study Spots',
+  club: 'Misc', logo: 'Misc',
+};
+BADGES.forEach(b => { b.section = SECTIONS.indexOf(SECTION_OF[b.id]); });
 
 // ================= PAGE ELEMENTS =================
 const popup = document.getElementById('badge-popup');
@@ -23,11 +75,13 @@ const popupName = document.getElementById('popup-name');
 const popupImg = document.getElementById('popup-img');
 const popupClose = document.getElementById('popup-close');
 const passportList = document.getElementById('passport-list');
-const badgeList = document.getElementById('badge-list');
 
-const TOTAL_SLOTS = 6;
+const TOTAL_SLOTS = 8;
 const earned = new Set();
+const earnedOrder = [];     // badges in the order they were earned
+function getEarnedBadges() { return earnedOrder.slice(); }
 let pendingBadge = null;
+let pendingDetail = '';     // extra info saved with a badge (e.g. the game you attended)
 
 if (DEMO_MODE) {
   document.getElementById('demo-note').textContent =
@@ -41,8 +95,55 @@ for (let i = 0; i < TOTAL_SLOTS; i++) {
   passportList.appendChild(slot);
 }
 
-// build one card per badge in the list
-BADGES.forEach(badge => badgeList.appendChild(buildCard(badge)));
+// ---- the Owned / Unowned lists, each split into sections ----
+const unownedRoot = document.getElementById('badges-unowned');
+const ownedRoot = document.getElementById('badges-owned');
+const groups = { unowned: [], owned: [] };
+const emptyNotes = {};
+
+function buildGroups(root, which, emptyText) {
+  SECTIONS.forEach((label, i) => {
+    const details = document.createElement('details');
+    details.className = 'badge-section';
+    details.open = true;
+    const sum = document.createElement('summary');
+    const title = document.createElement('span');
+    title.textContent = label;
+    const count = document.createElement('span');
+    count.className = 'count';
+    sum.append(title, count);
+    const body = document.createElement('div');
+    body.className = 'section-body';
+    details.append(sum, body);
+    root.appendChild(details);
+    groups[which][i] = { details, body, count };
+  });
+  const note = document.createElement('p');
+  note.className = 'empty-note';
+  note.textContent = emptyText;
+  root.appendChild(note);
+  emptyNotes[which] = note;
+}
+buildGroups(unownedRoot, 'unowned', "You've earned every badge. Nice work!");
+buildGroups(ownedRoot, 'owned', 'No badges yet. Earn one from the Unowned tab!');
+
+// hides empty sections and updates the counts
+function refreshBadgeViews() {
+  ['unowned', 'owned'].forEach(which => {
+    let total = 0;
+    groups[which].forEach(g => {
+      const n = g.body.children.length;
+      g.count.textContent = n;
+      g.details.hidden = n === 0;
+      total += n;
+    });
+    emptyNotes[which].hidden = total > 0;
+  });
+}
+
+// build one card per badge and drop it into its section
+BADGES.forEach(badge => groups.unowned[badge.section].body.appendChild(buildCard(badge)));
+refreshBadgeViews();
 
 // ================= BUILDING THE CARDS =================
 function buildCard(badge) {
@@ -60,6 +161,7 @@ function buildCard(badge) {
   const desc = document.createElement('p');
   desc.textContent = badge.description;
   const actions = document.createElement('div');
+  actions.className = 'badge-actions';
   const status = document.createElement('div');
   status.className = 'badge-status';
 
@@ -72,6 +174,8 @@ function buildCard(badge) {
     buildCodeAction(badge, actions, status);
   } else if (badge.type === 'location-timer') {
     buildTimerAction(badge, actions, status);
+  } else if (EXTRA_BUILDERS[badge.type]) {      // games, spinner, logo (see games.js)
+    EXTRA_BUILDERS[badge.type](badge, actions, status);
   }
   return card;
 }
@@ -209,9 +313,10 @@ function distanceMeters(lat1, lon1, lat2, lon2) {
 }
 
 // ================= EARNING A BADGE =================
-function award(badge) {
+function award(badge, detail) {
   if (earned.has(badge.id)) return;
   pendingBadge = badge;
+  pendingDetail = detail || '';
   popupName.textContent = badge.name;
   popupImg.src = badge.image;
   popup.classList.remove('hidden');
@@ -224,8 +329,16 @@ popupClose.addEventListener('click', () => {
 
   const card = document.getElementById('card-' + pendingBadge.id);
   card.classList.add('earned');
-  track('badge_earned', pendingBadge.name);
   card.querySelectorAll('button, input').forEach(el => el.disabled = true);
+
+  // move the card from Unowned to Owned, and refresh the home page
+  track('badge_earned', pendingBadge.name);      // counts it in your Google Sheet
+  earnedOrder.push(pendingBadge);
+  card.querySelector('.badge-status').textContent =
+    'Earned ' + new Date().toLocaleDateString() + (pendingDetail ? ' \u00b7 ' + pendingDetail : '');
+  groups.owned[pendingBadge.section].body.appendChild(card);
+  refreshBadgeViews();
+  if (typeof onBadgesChanged === 'function') onBadgesChanged();
 
   popup.classList.add('hidden');
 });

@@ -5,41 +5,249 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UMD Passport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="passport.css">
+  <link rel="stylesheet" href="games.css">
+  <link rel="stylesheet" href="app.css">
 </head>
 
-<body>
+<body class="app">
 
-  <header>
-    <h1>UMD Passport</h1>
+  <!-- ================= TOP BAR (nav sits at the top on laptops, bottom on phones) ================= -->
+  <header class="app-header">
+    <a class="brand" href="#home" data-nav="home" aria-label="UMD Passport home">
+      <img src="img/logo-m.png" alt="" width="40" height="44">
+      <span class="brand-text">UMD<br>Passport</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <button class="nav-item active" data-nav="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 12H5v9h5.5v-6h3v6H19v-9h3.5z"/></svg>
+        <span>Home</span>
+      </button>
+      <!-- Explore is a placeholder for now: it is shown but does nothing -->
+      <button class="nav-item" id="nav-explore" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path class="needle" d="M17 7 13.7 13.7 7 17l3.3-6.7z"/></svg>
+        <span>Explore</span>
+      </button>
+      <button class="nav-item" data-nav="badges">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2h11v2.5H21V8c0 2.6-2 4.7-4.6 5-.7 1.2-1.7 2.1-2.9 2.5V18H17v2.5H7V18h3.5v-2.5c-1.2-.4-2.2-1.3-2.9-2.5C5 12.7 3 10.6 3 8V4.5h3.5zM5.2 7v1c0 1.2.8 2.2 1.9 2.6C7 9.8 6.5 8.8 6.5 7.7V7zm13.6 0h-1.3v.7c0 1.1-.5 2.1-.6 2.9 1.1-.4 1.9-1.4 1.9-2.6z"/></svg>
+        <span class="lbl-long">Passport &amp; Badges</span><span class="lbl-short">Badges</span>
+      </button>
+      <button class="nav-item" data-nav="social">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.8"/><path d="M1.5 20c0-3.8 3.2-6.4 7.5-6.4s7.5 2.6 7.5 6.4z"/><circle cx="17.2" cy="8.6" r="3"/><path d="M17.4 13.2c3 .1 5.1 2.2 5.1 5.3V20h-4.6c-.1-2.3-.9-4.1-2.3-5.5.5-.8 1.2-1.3 1.8-1.3z"/></svg>
+        <span>Social</span>
+      </button>
+    </nav>
+
+    <button class="profile-btn" data-nav="profile" aria-label="Profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.2"/><path d="M3.5 22c.4-5 4-7.6 8.5-7.6s8.1 2.6 8.5 7.6z"/></svg>
+    </button>
   </header>
 
-  <main>
-    <section id="links">
-      <h2>Where to go</h2>
-      <ul>
-        <li><a href="resources.html">UMD Resources</a></li>
-      </ul>
-    </section>
+  <main class="app-main">
 
-    <section id="badges">
-      <h2>Available Badges</h2>
-      <p id="demo-note"></p>
-      <div id="badge-list"></div>
-    </section>
+    <!-- ================= HOME ================= -->
+    <div id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Explore. Engage. Earn.</h1>
+          <p>Discover new places, complete challenges, and collect badges across campus!</p>
+          <button class="btn-gold" data-open-passport>View Your Passport <span aria-hidden="true">&rarr;</span></button>
+        </div>
+      </div>
 
-    <section id="passport">
-      <div class="passport-cover">
-        <p class="passport-top">Student Passport</p>
-        <h2>UMD Passport</h2>
+      <div class="container">
+        <div class="section-head">
+          <h2><svg class="ico-black" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path class="needle" d="M17 7 13.7 13.7 7 17l3.3-6.7z"/></svg>Recommended for You</h2>
+          <button class="link-btn" data-demo="Recommendations are a placeholder for now.">See All <span aria-hidden="true">&rarr;</span></button>
+        </div>
+
+        <div class="rec-row">
+          <article class="rec-card">
+            <div class="rec-photo"><img src="img/event.jpg" alt=""><span class="pill">Event</span></div>
+            <div class="rec-body">
+              <h3>Terp Festival</h3>
+              <p class="rec-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z"/></svg>Apr 26 &bull; 11 AM &ndash; 3 PM</p>
+              <button class="btn-outline" data-demo="Calendar adding is a placeholder for now.">Add to Calendar</button>
+            </div>
+          </article>
+          <article class="rec-card">
+            <div class="rec-photo"><img src="img/study.jpg" alt=""><span class="pill">Study Spot</span></div>
+            <div class="rec-body">
+              <h3>McKeldin Library</h3>
+              <p class="rec-meta">Quiet study space</p>
+              <button class="btn-outline" data-goto-badge="mckeldin">Go to Badge</button>
+            </div>
+          </article>
+          <article class="rec-card">
+            <div class="rec-photo"><img src="img/food.jpg" alt=""><span class="pill">Food</span></div>
+            <div class="rec-body">
+              <h3>The Commons</h3>
+              <p class="rec-meta">Popular dining hall</p>
+              <button class="btn-outline" data-goto-badge="">Go to Badge</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="home-grid">
+          <div class="card passport-card">
+            <div class="card-head">
+              <h2><img src="img/logo-m.png" alt="" class="mini-logo">Your Passport</h2>
+              <button class="link-btn" data-nav="badges">See All Badges <span aria-hidden="true">&rarr;</span></button>
+            </div>
+            <p id="home-count" class="count-line"></p>
+            <div class="progress"><div id="home-bar" class="progress-fill"></div></div>
+            <div id="home-circles" class="circles"></div>
+          </div>
+
+          <div class="card friends-card">
+            <div class="card-head">
+              <h2><svg class="ico-black" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.8"/><path d="M1.5 20c0-3.8 3.2-6.4 7.5-6.4s7.5 2.6 7.5 6.4z"/><circle cx="17.2" cy="8.6" r="3"/><path d="M17.4 13.2c3 .1 5.1 2.2 5.1 5.3V20h-4.6c-.1-2.3-.9-4.1-2.3-5.5.5-.8 1.2-1.3 1.8-1.3z"/></svg>Friends Activity</h2>
+            </div>
+            <ul class="activity">
+              <li><img src="img/av-jane.jpg" alt=""><div><p><strong>jane_doe</strong> earned the &ldquo;Library Explorer&rdquo; badge!</p><span>2h ago</span></div></li>
+              <li><img src="img/av-tina.jpg" alt=""><div><p><strong>terp.tina</strong> completed the &ldquo;Terp Festival&rdquo; challenge!</p><span>4h ago</span></div></li>
+              <li><img src="img/av-daniel.jpg" alt=""><div><p><strong>daniel_umd</strong> unlocked a new badge: &ldquo;Study Spot Seeker&rdquo;!</p><span>5h ago</span></div></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="passport-page">
-        <p class="holder">Holder: <span>_______________</span></p>
-        <ul id="passport-list"></ul>
+    </div>
+
+    <!-- ================= PASSPORT & BADGES ================= -->
+    <div id="page-badges" class="page">
+      <div class="container">
+        <div class="badges-layout">
+          <div class="badges-main">
+            <div class="badge-toggles" role="tablist">
+              <button id="tab-unowned" class="toggle-btn selected" role="tab" aria-selected="true">Unowned Badges</button>
+              <button id="tab-owned" class="toggle-btn" role="tab" aria-selected="false">Owned Badges</button>
+            </div>
+
+            <div class="center-row">
+              <button class="btn-passport" data-open-passport>View Passport</button>
+            </div>
+
+            <p id="demo-note"></p>
+            <div id="badges-unowned" class="badge-panel" role="tabpanel"></div>
+            <div id="badges-owned" class="badge-panel owned-list" role="tabpanel" hidden></div>
+          </div>
+
+          <aside class="card popular">
+            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f26a21" d="M12 2c1 3.5 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2 .8-3.3 1.8-4.4.3 1.4 1 2.2 1.8 2.5C9.5 8 10.5 4.5 12 2z"/></svg>Popular Badges</h2>
+            <ul class="popular-list">
+              <li><img src="img/pop-stamp.jpg" alt=""><div><p>Visit the Stamp Center</p><span>1.2k completed</span></div></li>
+              <li><img src="img/pop-arts.jpg" alt=""><div><p>Explore the Arts District</p><span>980 completed</span></div></li>
+            </ul>
+            <button class="link-btn right" data-demo="Popular badges are a placeholder for now.">See More <span aria-hidden="true">&rarr;</span></button>
+          </aside>
+        </div>
       </div>
-    </section>
+    </div>
+
+    <!-- ================= SOCIAL ================= -->
+    <div id="page-social" class="page">
+      <div class="container">
+        <div class="weekly">
+          <img src="img/weekly.png" alt="" class="weekly-img">
+          <div class="weekly-text">
+            <h2>Weekly Challenge</h2>
+            <p>Placeholder Weekly Challenge--</p>
+          </div>
+          <div class="weekly-actions">
+            <button class="btn-red" data-demo="Weekly challenges are a placeholder for now.">Start Challenge</button>
+            <button class="btn-dark" id="goto-leaderboard">View Leaderboard</button>
+          </div>
+        </div>
+
+        <div class="social-grid">
+          <div class="social-left">
+            <div class="card friends-box">
+              <div class="card-head">
+                <h2><svg class="ico-black" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.8"/><path d="M1.5 20c0-3.8 3.2-6.4 7.5-6.4s7.5 2.6 7.5 6.4z"/><circle cx="17.2" cy="8.6" r="3"/><path d="M17.4 13.2c3 .1 5.1 2.2 5.1 5.3V20h-4.6c-.1-2.3-.9-4.1-2.3-5.5.5-.8 1.2-1.3 1.8-1.3z"/></svg>Friends</h2>
+                <button class="btn-red small" data-demo="Adding friends is a placeholder for now.">Add Friend +</button>
+              </div>
+              <div class="empty-box"><p>Your friends will show up here.</p></div>
+            </div>
+
+            <div class="card feed">
+              <div class="card-head">
+                <h2><svg class="ico-black" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.8"/><path d="M1.5 20c0-3.8 3.2-6.4 7.5-6.4s7.5 2.6 7.5 6.4z"/><circle cx="17.2" cy="8.6" r="3"/><path d="M17.4 13.2c3 .1 5.1 2.2 5.1 5.3V20h-4.6c-.1-2.3-.9-4.1-2.3-5.5.5-.8 1.2-1.3 1.8-1.3z"/></svg>Social Feed</h2>
+                <button class="link-btn" data-demo="Posting is a placeholder for now."><svg viewBox="0 0 24 24" class="ico-pencil" aria-hidden="true"><path d="M3 17.3V21h3.7L18 9.7 14.3 6zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8L18.9 8.8z"/></svg>Post a update...</button>
+              </div>
+              <div class="feed-list">
+                <article class="post">
+                  <img class="av" src="img/av-jane2.jpg" alt="">
+                  <div class="post-body">
+                    <p class="post-head"><strong>jane_doe</strong> <span>2h ago</span></p>
+                    <p>Just completed the &ldquo;Library Explorer&rdquo; badge! &#128218;</p>
+                    <img class="post-img" src="img/post-library.jpg" alt="">
+                    <div class="post-actions">
+                      <button class="like" data-count="24"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8.5 2.8C20.5 15.8 12 21 12 21z"/></svg><b>24</b></button>
+                      <button data-demo="Comments are a placeholder for now."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><b>3</b></button>
+                      <button data-demo="Sharing is a placeholder for now."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l7 7-7 7v-4c-5 0-8 1.5-11 5 1-6 4-10 11-11z"/></svg>Share</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="post">
+                  <img class="av" src="img/av-tina2.jpg" alt="">
+                  <div class="post-body">
+                    <p class="post-head"><strong>terp.tina</strong> <span>4h ago</span></p>
+                    <p>Got my first badge! Feeling accomplished! &#128034; &#10024;</p>
+                    <div class="post-actions">
+                      <button class="like" data-count="42"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8.5 2.8C20.5 15.8 12 21 12 21z"/></svg><b>42</b></button>
+                      <button data-demo="Comments are a placeholder for now."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><b>7</b></button>
+                      <button data-demo="Sharing is a placeholder for now."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l7 7-7 7v-4c-5 0-8 1.5-11 5 1-6 4-10 11-11z"/></svg>Share</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <aside id="leaderboard" class="card leaderboard">
+            <div class="card-head">
+              <h2><svg class="ico-black" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="12" width="5" height="9"/><rect x="9.5" y="3" width="5" height="18"/><rect x="17" y="8" width="5" height="13"/></svg>Leaderboard</h2>
+            </div>
+            <ol class="lb-list">
+              <li><span class="rank">1</span><img src="img/lb-1.jpg" alt=""><span class="who">terp.max</span><span class="pts"><b>950</b> pts</span></li>
+              <li><span class="rank">2</span><img src="img/lb-2.jpg" alt=""><span class="who">mary_umd</span><span class="pts"><b>850</b> pts</span></li>
+              <li><span class="rank">3</span><img src="img/lb-3.jpg" alt=""><span class="who">daniel_terp</span><span class="pts"><b>720</b> pts</span></li>
+            </ol>
+            <button class="link-btn right" data-demo="The full leaderboard is a placeholder for now.">See Full Leaderboard <span aria-hidden="true">&rarr;</span></button>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PROFILE (placeholder) ================= -->
+    <div id="page-profile" class="page">
+      <div class="container narrow">
+        <div class="card profile-card">
+          <div class="profile-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.2"/><path d="M3.5 22c.4-5 4-7.6 8.5-7.6s8.1 2.6 8.5 7.6z"/></svg></div>
+          <h2>Your Profile</h2>
+          <p class="soon-tag">Coming soon</p>
+          <p class="muted">Your name, class year, public passport and settings will live here.</p>
+          <ul class="profile-links">
+            <li><a href="resources.html">UMD Resources</a></li>
+            <li><button class="link-btn" data-demo="Settings are a placeholder for now.">Settings</button></li>
+            <li><button class="link-btn" data-demo="Public passports are a placeholder for now.">My public passport</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
   </main>
 
+  <footer class="app-footer"><a href="resources.html">UMD Resources</a></footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- badge earned pop-up -->
   <div id="badge-popup" class="popup hidden">
     <div class="popup-card">
       <img id="popup-img" src="" alt="" width="140">
@@ -49,21 +257,50 @@
     </div>
   </div>
 
-    <button id="hotspots-toggle" class="drawer-toggle" aria-expanded="false" aria-controls="hotspots-drawer">Hot Spots</button>
+  <!-- the animated passport booklet -->
+  <div id="passport-overlay" class="passport-overlay" role="dialog" aria-modal="true" aria-label="My passport" aria-hidden="true">
+    <button id="passport-close" class="passport-close" aria-label="Close passport">&times;</button>
+    <div id="booklet-scaler" class="booklet-scaler">
+      <div id="booklet" class="booklet">
 
-  <aside id="hotspots-drawer" class="drawer" aria-hidden="true">
-    <div class="drawer-header">
-      <h2>Hot Spots</h2>
-      <button id="drawer-close" class="drawer-close" aria-label="Close">&times;</button>
+        <div class="page-right">
+          <p class="page-title">Stamps</p>
+          <ul id="passport-list"></ul>
+        </div>
+
+        <div class="cover">
+          <div class="cover-front">
+            <div class="cover-frame">
+              <p class="cover-top">UMD</p>
+              <svg class="cover-emblem" viewBox="0 0 120 120" aria-hidden="true">
+                <polygon points="60,12 102,36 102,84 60,108 18,84 18,36" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <polygon points="60,34 67,52 86,52 71,63 77,82 60,70 43,82 49,63 34,52 53,52" fill="currentColor"/>
+              </svg>
+              <p class="cover-title">PASSPORT</p>
+            </div>
+          </div>
+
+          <div class="cover-back">
+            <p class="page-title">Holder</p>
+            <div class="avatar">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12"/><path d="M8 62c2-14 12-22 24-22s22 8 24 22z"/></svg>
+            </div>
+            <div class="field"><span>Name</span><div class="field-line"></div></div>
+            <div class="field"><span>Class of</span><div class="field-line"></div></div>
+            <p id="stamp-count" class="stamp-count"></p>
+          </div>
+        </div>
+
+      </div>
     </div>
-    <p class="drawer-sub">Things to do around campus</p>
-    <div id="tab-bar" class="tab-bar"></div>
-    <ul id="hotspot-list"></ul>
-  </aside>
+  </div>
 
-  <script src="tracker.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="tracker.js"></script>
+  <script src="games.js"></script>
+  <script src="snake.js"></script>
   <script src="script.js"></script>
-  <script src="hotspots.js"></script>
+  <script src="app.js"></script>
+  <script src="passport.js"></script>
 </body>
 </html>

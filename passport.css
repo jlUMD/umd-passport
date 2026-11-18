@@ -1,0 +1,215 @@
+/* ---------- "View My Passport" button ---------- */
+.passport-cta { text-align: center; margin: 0 0 20px; }
+.view-passport-btn {
+  background: #b8122a;
+  color: #ffd200;
+  border: 3px double #ffd200;
+  border-radius: 999px;
+  padding: 14px 32px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(184, 18, 42, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+.view-passport-btn:hover {
+  background: #9d0f24;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(184, 18, 42, 0.4);
+}
+
+/* ---------- Passport overlay and booklet ---------- */
+.passport-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(25, 8, 12, 0.78);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+.passport-overlay.show { opacity: 1; visibility: visible; }
+
+.passport-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  z-index: 5;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.booklet-scaler { transform: scale(var(--scale, 1)); }   /* JS shrinks it on small screens */
+
+.booklet {
+  --w: 260px;
+  --h: 360px;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  perspective: 1800px;
+  will-change: transform;
+  /* parked above the screen, and pushed right by half a page so that
+     the OPEN booklet ends up centered */
+  transform: translate(calc(var(--w) / 2), var(--start-y, -135vh));
+}
+
+/* maroon back cover, peeking out behind the stamp page */
+.booklet::before {
+  content: "";
+  position: absolute;
+  inset: -4px -9px -4px 0;
+  background: #8f0e22;
+  border-radius: 4px 14px 14px 4px;
+}
+
+/* step 1: drop in from the top, with a little bounce */
+.booklet.enter { animation: booklet-drop 1.7s linear forwards; }
+@keyframes booklet-drop {
+  0%   { transform: translate(calc(var(--w) / 2), var(--start-y, -135vh)) rotate(-9deg);
+         animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  70%  { transform: translate(calc(var(--w) / 2), 14px) rotate(1.5deg);
+         animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  100% { transform: translate(calc(var(--w) / 2), 0) rotate(0deg); }
+}
+
+/* closing: lift back up and away */
+.booklet.exit { animation: booklet-lift 0.9s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+@keyframes booklet-lift {
+  from { transform: translate(calc(var(--w) / 2), 0); }
+  to   { transform: translate(calc(var(--w) / 2), var(--start-y, -135vh)) rotate(7deg); }
+}
+
+/* step 2: the cover swings open around its left edge */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 1.6s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+.booklet.open .cover { transform: rotateY(-180deg); }
+
+.cover-front,
+.cover-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* outside of the cover */
+.cover-front {
+  padding: 14px;
+  border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(100deg, #7d0c1e 0%, #b8122a 12%, #c8152f 55%, #a30f26 100%);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.45);
+}
+.cover-front::after {            /* the crease near the spine */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  width: 3px;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+.cover-frame {
+  height: 100%;
+  border: 2px solid #ffd200;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #ffd200;
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+.cover-top { margin: 0; font-size: 0.95rem; letter-spacing: 7px; }
+.cover-emblem { width: 96px; height: 96px; }
+.cover-title { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: 5px; }
+
+/* inside of the cover = left page */
+.cover-back {
+  transform: rotateY(180deg);
+  padding: 18px 18px 14px;
+  border: 7px solid #b8122a;
+  border-right-width: 3px;
+  border-radius: 12px 4px 4px 12px;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.14) 0, rgba(0, 0, 0, 0) 10%), #fdf6e3;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* right page = stamps */
+.page-right {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 18px 16px 14px;
+  overflow-y: auto;
+  border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0, rgba(0, 0, 0, 0) 10%), #fdf6e3;
+  box-shadow: 2px 0 0 #efe3c7, 4px 0 0 #dccfae, 6px 0 0 #cdbf9a, 0 22px 40px rgba(0, 0, 0, 0.45);
+}
+
+.page-title {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #ffd200;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #8a0f22;
+}
+
+/* the stamp grid, resized to fit a page (it reuses your existing stamp styles) */
+.page-right #passport-list { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.page-right #passport-list li { min-height: 78px; }
+.page-right .stamp-name { font-size: 0.72rem; letter-spacing: 0.5px; }
+.page-right .stamp-date { font-size: 0.65rem; margin-top: 4px; }
+.page-right #passport-list li.slot::before { font-size: 1.1rem; }
+
+/* holder page details */
+.avatar {
+  width: 92px;
+  height: 92px;
+  margin: 6px auto 16px;
+  border-radius: 50%;
+  border: 3px double #b8122a;
+  background: #efe3c7;
+  overflow: hidden;
+}
+.avatar svg { width: 100%; height: 100%; fill: #c9b98f; }
+.field { margin-bottom: 14px; font-family: Georgia, "Times New Roman", serif; }
+.field span { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: #8a7a57; }
+.field-line { height: 1.6em; border-bottom: 1px solid #cdbf9a; }
+.stamp-count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  margin: 0;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.8rem;
+  color: #6b5a3a;
+}
+
+/* Animations always play (the booklet only moves when you press the button). */
