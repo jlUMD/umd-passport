@@ -80,6 +80,8 @@ const TOTAL_SLOTS = 8;
 const earned = new Set();
 const earnedOrder = [];     // badges in the order they were earned
 function getEarnedBadges() { return earnedOrder.slice(); }
+function getEarnedDetails() { return earnedDetails; }   // { badgeId: detail } for badges earned this visit
+const earnedDetails = {};
 let pendingBadge = null;
 let pendingDetail = '';     // extra info saved with a badge (e.g. the game you attended)
 
@@ -324,26 +326,35 @@ function award(badge, detail) {
 }
 
 popupClose.addEventListener('click', () => {
-  addBadgeToPassport(pendingBadge.name);
-  earned.add(pendingBadge.id);
-
-  const card = document.getElementById('card-' + pendingBadge.id);
-  card.classList.add('earned');
-  card.querySelectorAll('button, input').forEach(el => el.disabled = true);
-
-  // move the card from Unowned to Owned, and refresh the home page
   track('badge_earned', pendingBadge.name);      // counts it in your Google Sheet
-  earnedOrder.push(pendingBadge);
-  card.querySelector('.badge-status').textContent =
-    'Earned ' + new Date().toLocaleDateString() + (pendingDetail ? ' \u00b7 ' + pendingDetail : '');
-  groups.owned[pendingBadge.section].body.appendChild(card);
-  refreshBadgeViews();
-  if (typeof onBadgesChanged === 'function') onBadgesChanged();
-
+  earnedDetails[pendingBadge.id] = pendingDetail;
+  applyEarnedBadge(pendingBadge.id, pendingDetail, new Date());
+  if (typeof saveEarnedBadge === 'function') saveEarnedBadge(pendingBadge.id, pendingDetail);   // see auth.js
   popup.classList.add('hidden');
 });
 
-function addBadgeToPassport(badgeName) {
+// Marks a badge as earned everywhere on the page: passport stamp, card (moved to Owned), home progress.
+// Used when you earn a badge, and again when your saved badges are loaded after logging in.
+function applyEarnedBadge(badgeId, detail, when) {
+  const badge = BADGES.find(b => b.id === badgeId);
+  if (!badge || earned.has(badge.id)) return;
+
+  addBadgeToPassport(badge.name, when);
+  earned.add(badge.id);
+  earnedOrder.push(badge);
+
+  const card = document.getElementById('card-' + badge.id);
+  card.classList.add('earned');
+  card.querySelectorAll('button, input, select').forEach(el => el.disabled = true);
+  card.querySelector('.badge-status').textContent =
+    'Earned ' + when.toLocaleDateString() + (detail ? ' \u00b7 ' + detail : '');
+  groups.owned[badge.section].body.appendChild(card);
+
+  refreshBadgeViews();
+  if (typeof onBadgesChanged === 'function') onBadgesChanged();
+}
+
+function addBadgeToPassport(badgeName, when) {
   let spot = passportList.querySelector('.slot');
   if (!spot) {
     spot = document.createElement('li');
@@ -358,7 +369,7 @@ function addBadgeToPassport(badgeName) {
 
   const date = document.createElement('span');
   date.className = 'stamp-date';
-  date.textContent = new Date().toLocaleDateString();
+  date.textContent = (when || new Date()).toLocaleDateString();
 
   spot.append(name, date);
 }
